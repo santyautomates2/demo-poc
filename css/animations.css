@@ -1,0 +1,147 @@
+/* Core Animations for CASB Demo */
+
+/* Pulse animation for active nodes / alerts */
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(66, 133, 244, 0.4); }
+  70% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(66, 133, 244, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(66, 133, 244, 0); }
+}
+
+@keyframes pulse-critical {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 75, 75, 0.4); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255, 75, 75, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 75, 75, 0); }
+}
+
+.animate-pulse {
+  animation: pulse 2s infinite;
+}
+
+.animate-pulse-critical {
+  animation: pulse-critical 1.5s infinite;
+}
+
+/* Fade in up for page transitions */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Staggered entrance */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+
+/* Typing animation for AI responses */
+@keyframes typing {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.5); opacity: 1; }
+}
+
+/* Dash animation for architecture SVG lines */
+@keyframes dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* Blinking cursor for terminal */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background-color: var(--text-primary);
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+/* Shield block animation */
+@keyframes shieldBlock {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.shield-block-anim {
+  animation: shieldBlock 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Scanning effect for Model Armor */
+@keyframes scanLine {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.scan-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gemini-gradient);
+  box-shadow: 0 0 10px 2px rgba(66, 133, 244, 0.5);
+  z-index: 10;
+  display: none;
+}
+
+.scan-container.scanning .scan-line {
+  display: block;
+  animation: scanLine 1.5s linear;
+}
+
+/* Shake animation for access denied */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.shake {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+/* Data flow particles for architecture */
+@keyframes flowParticle {
+  0% { offset-distance: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+.flow-particle {
+  width: 8px;
+  height: 8px;
+  background: var(--g-blue);
+  border-radius: 50%;
+  position: absolute;
+  box-shadow: 0 0 8px 2px rgba(66, 133, 244, 0.6);
+  z-index: 5;
+  display: none;
+}
+
+.flow-active .flow-particle {
+  display: block;
+}
